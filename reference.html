@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dados de Referência - Estilo Fliperama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --neon-pink: #ff10f0;
+            --neon-blue: #1b8ce8;
+            --neon-yellow: #ffff00;
+            --neon-orange: #ff6600;
+            --dark-bg: #0a0a0a;
+            --grid-bg: #1a1a2e;
+            --retro-purple: #16213e;
+            --pixel-border: #333;
+            --health-red: #ff0040;
+            --health-green: #00ff00;
+            --arcade-blue: #1e90ff;
+            --arcade-red: #ff073a;
+        }
+        
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', 'Press Start 2P', monospace;
+            image-rendering: pixelated;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            background-image:
+                radial-gradient(circle at 20% 20%, var(--neon-pink) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--neon-blue) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, var(--neon-green) 0%, transparent 50%);
+            background-size: 200% 200%;
+            animation: backgroundPulse 10s ease-in-out infinite;
+            min-height: 100vh;
+            color: var(--neon-green);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* Efeito de varredura CRT */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 100;
+            animation: scan 8s linear infinite;
+        }
+        
+        /* Brilho do monitor CRT */
+        .screen-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 80px rgba(0, 255, 65, 0.2);
+            pointer-events: none;
+            z-index: 99;
+            animation: flicker 0.15s infinite alternate;
+        }
+        
+        .arcade-machine {
+            max-width: 900px;
+            width: 100%;
+            border: 12px solid #333;
+            border-radius: 20px;
+            background: #111;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 65, 0.7),
+                0 0 40px rgba(0, 255, 65, 0.4),
+                inset 0 0 30px rgba(0, 0, 0, 0.8);
+            position: relative;
+            padding: 5px;
+            margin-top: 20px;
+        }
+        
+        .arcade-top {
+            height: 60px;
+            background: linear-gradient(45deg, #222, #000);
+            border-bottom: 8px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: relative;
+        }
+        
+        .arcade-top::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            animation: glowLine 2s infinite;
+        }
+        
+        .arcade-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+            letter-spacing: 2px;
+            padding: 10px 20px;
+            border: 4px solid var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
+            background: rgba(0, 20, 0, 0.7);
+            animation: blink 1.5s infinite alternate;
+        }
+        
+        .coin-slot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffcc00, #cc9900);
+            border: 3px solid #ff9900;
+            position: relative;
+            box-shadow: 0 0 10px #ffcc00;
+        }
+        
+        .screen-container {
+            background: #000;
+            padding: 20px;
+            border: 4px solid #444;
+            margin: 20px;
+            position: relative;
+            box-shadow: inset 0 0 30px rgba(0, 50, 0, 0.8);
+        }
+        
+        .screen-content {
+            background: linear-gradient(160deg, #0a0a2a, #0a0a0a);
+            border: 2px solid var(--neon-blue);
+            padding: 30px;
+            box-shadow: 
+                0 0 15px rgba(27, 140, 232, 0.6),
+                inset 0 0 20px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screen-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                rgba(0, 255, 65, 0.05),
+                rgba(0, 255, 65, 0.05) 1px,
+                transparent 1px,
+                transparent 5px
+            );
+            pointer-events: none;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(10, 10, 30, 0.8);
+            border: 3px solid var(--neon-green);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.7);
+        }
+        
+        .stat-card h3 {
+            color: var(--neon-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px var(--neon-yellow);
+            border-bottom: 2px solid var(--neon-pink);
+            padding-bottom: 10px;
+        }
+        
+        .stat-card p {
+            color: var(--neon-blue);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .stat-value {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 5px 15px;
+            margin: 10px 0;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            font-weight: bold;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px var(--neon-green);
+        }
+        
+        .info-section {
+            background: rgba(20, 10, 30, 0.8);
+            border: 3px solid var(--neon-pink);
+            padding: 25px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 0 15px rgba(255, 16, 240, 0.4);
+        }
+        
+        .info-section h2 {
+            color: var(--neon-pink);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 8px var(--neon-pink);
+            border-bottom: 2px solid var(--neon-yellow);
+            padding-bottom: 10px;
+        }
+        
+        .info-section p {
+            color: var(--neon-blue);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+        
+        .highlight {
+            color: var(--neon-green);
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+        
+        .arcade-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #111;
+            border-top: 8px solid #333;
+        }
+        
+        .joystick {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #444, #222);
+            position: relative;
+            border: 4px solid #666;
+            box-shadow: inset 0 0 10px #000;
+        }
+        
+        .joystick::before {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--arcade-red);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px var(--arcade-red);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .action-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--arcade-blue), #0a3d7a);
+            border: 3px solid #1e90ff;
+            box-shadow: 
+                0 0 10px var(--arcade-blue),
+                inset 0 0 10px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .action-button::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            top: 8px;
+            left: 8px;
+        }
+        
+        .arcade-bottom {
+            height: 50px;
+            background: linear-gradient(45deg, #000, #222);
+            border-top: 8px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        a.back-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, var(--arcade-red), #8b0000);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border: 4px solid #ff073a;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 0 15px rgba(255, 7, 58, 0.6),
+                inset 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 101;
+        }
+        
+        a.back-button:hover {
+            background: linear-gradient(45deg, #ff3864, #ff073a);
+            box-shadow: 0 0 25px rgba(255, 7, 58, 0.8);
+            transform: translateY(-3px);
+        }
+        
+        a.back-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 0 10px rgba(255, 7, 58, 0.6);
+        }
+        
+        /* Animações */
+        @keyframes backgroundPulse {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes glowLine {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.9; }
+            10% { opacity: 0.8; }
+            20% { opacity: 0.95; }
+            30% { opacity: 0.85; }
+            40% { opacity: 0.92; }
+            50% { opacity: 0.78; }
+            60% { opacity: 0.98; }
+            70% { opacity: 0.87; }
+            80% { opacity: 0.93; }
+            90% { opacity: 0.81; }
+            100% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .arcade-machine {
+                width: 95%;
+            }
+            
+            .arcade-title {
+                font-size: 1.2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .shannon-formula {
+  font-family: 'Times New Roman', serif;
+  font-size: 24px;
+  text-align: center;
+  margin: 20px;
+}
+
+.sum-symbol {
+  font-size: 28px;
+  vertical-align: middle;
+}
+
+.lower-limit {
+  font-size: 16px;
+  vertical-align:bottom;
+}
+
+sub, sup {
+  font-size: 14px;
+}
+
+/* ======================================= */
+/* ====== REGRAS DE RESPONSIVIDADE ====== */
+/* ======================================= */
+
+/* Ajustes para Tablets e Telas Menores */
+@media (max-width: 768px) {
+    body {
+        padding: 10px; /* Reduz o padding geral do corpo */
+    }
+
+    .arcade-machine {
+        width: 95%;
+        border-width: 8px; /* Borda um pouco mais fina */
+    }
+    
+    .arcade-title {
+        /* Usando clamp para uma fonte que se adapta melhor */
+        font-size: clamp(1.2rem, 4vw, 1.5rem);
+        padding: 8px 15px;
+    }
+    
+    .screen-content {
+        padding: 20px; /* Reduz o padding interno da tela */
+    }
+
+    .info-section h2 {
+        font-size: clamp(1.2rem, 4vw, 1.5rem);
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr; /* Força uma única coluna */
+        gap: 15px;
+    }
+
+    .arcade-controls {
+        padding: 15px;
+    }
+}
+
+/* Ajustes para Celulares Pequenos */
+@media (max-width: 480px) {
+    .arcade-top {
+        flex-direction: column; /* Empilha o título e o coin slot */
+        gap: 15px;
+        height: auto; /* Altura automática para acomodar os itens */
+        padding: 20px;
+    }
+
+    .screen-container {
+        margin: 10px; /* Menos margem na tela */
+        padding: 10px;
+    }
+
+    .screen-content {
+        padding: 15px;
+    }
+
+    .stat-card, .info-section {
+        padding: 15px;
+    }
+
+    .info-section p, .stat-card p {
+        font-size: 1rem; /* Garante boa legibilidade */
+    }
+    
+    .shannon-formula {
+        font-size: 20px; /* Diminui a fonte da fórmula */
+        flex-wrap: wrap; /* Permite que a fórmula quebre a linha */
+        justify-content: center;
+    }
+
+    .arcade-controls {
+        flex-direction: column; /* Empilha o joystick e os botões */
+        align-items: center;
+        gap: 20px;
+    }
+
+    a.back-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="screen-glow"></div>
+    
+    <a href="index.htm" class="back-button">← Voltar ao Jogo</a>
+    
+    <div class="arcade-machine">
+        <div class="arcade-top">
+            <div class="arcade-title">Dados de Referência</div>
+            <div class="coin-slot"></div>
+        </div>
+        
+        <div class="screen-container">
+            <div class="screen-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Nível de Toxicidade</h3>
+                        <div class="stat-value">0% (ruim) → 100% (excelente)</div>
+                        <p>Mede a presença de substâncias nocivas no ambiente</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Saúde do Solo</h3>
+                        <div class="stat-value">0% (ruim) → 100% (excelente)</div>
+                        <p>Indicador da vitalidade e capacidade produtiva do solo</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Biodiversidade (%)</h3>
+                        <div class="stat-value">0% (ruim) → 100% (excelente)</div>
+                        <p>Porcentagem de diversidade de espécies no ecossistema</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Biodiversidade (H´)</h3>
+                        <div class="stat-value">0 (ruim) → 1.792 (excelente)</div>
+                        <p>Índice de Shannon-Wiener para diversidade de espécies</p>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h2>O que é H´?</h2>
+                    <p>H´ representa o índice de Shannon-Wiener, que mede a biodiversidade considerando <span class="highlight">riqueza e uniformidade</span> das espécies.</p>
+                    <p>No caso de 6 plantas máximas e todas de espécies diferentes:</p>
+                    <p>ln(⅙) ≈ ln(0.1667) ≈ -1.7918</p>
+                    <p>pi.ln pi = (⅙).(-1.7918) ≈ 0.2986</p>
+                    <p>∑ = 6 × (−0.2986) ≈ −1.7918</p>
+                    <p>H′ = −(−1.7918) ≈ <span class="highlight">1.792</span></p>
+                    <p>Isso considerando a fórmula : <br>
+                    <div class="shannon-formula">
+  H′ = -
+   
+  <span class="sum-symbol">∑</span>
+  
+  
+  (p<sub>i</sub> · ln p<sub>i</sub>)
+</div> </p>
+<p>Onde pi é o n° de plantas (de uma só espécie) multiplicado pelo n° total de indivíduos.</p>
+<p>Assim usei <span class="highlight" >ln</span> para saber os valores , pegando no JavaScript  a quantidade de plantas de espécies "únicas"<span class="highlight">(uniquePlants.size) (let lnb = Math.log(1/uniquePlants.size))</span>  e após isso fiz o módulo para deixar os valores positivos <span class="highlight">(let nabs = Math.abs(lnb)) </span></p>
+                </div>
+                
+                
+                <div class="info-section">
+                    <h2>Por que a Biodiversidade (%) aumenta em 17%?</h2>
+                    <p>A escala de porcentagem é dividida em incrementos de aproximadamente 17% porque:</p>
+                    <p>100% ÷ 6 ≈ <span class="highlight">16.666...%</span></p>
+                    <p>Arredondando, cada espécie adicional representa cerca de <span class="highlight">17%</span> do total de biodiversidade possível.</p>
+                </div>
+                 <div class="info-section">
+                    <h2>Cálculos para saber a quantidade de pesticidas?</h2>
+                    <p>Pesquisando sobre, acabei não encontrando dados específicos , porém encontrei que no <span class="highlight">método terrestre o volume de caldo : *mancozebe: varia entre 400-1000 l/ha dependendo do porte , como a maioria das plantas dessa horta são de médio porte , fiz uma mediana entre essa variação , portanto mediana(400:1000)= 700, com isso divido esse valor por 10000 para transformar L/ha em ml/ml <sup>2</sup> e tenho 70ml/m  <sup>2</sup>.Glifosfato: volume de caldo varia de 50-250 L/ha , portanto mediana(50:250) = 150 e em ml/m <sup>2</sup> ---60ml/m <sup>2</sup></span></p>
+                    <p>E como cada planta determinei que ocuparia 4 m <sup>2</sup> , tive que multiplicar os volumes de caldo em ml por 4</p>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="arcade-controls">
+            <div class="joystick"></div>
+            <div class="buttons">
+                <div class="action-button"></div>
+                <div class="action-button"></div>
+                <div class="action-button"></div>
+            </div>
+        </div>
+        
+        <div class="arcade-bottom">
+            
+        </div>
+    </div>
+
+    <script>
+        // Efeito de digitação para os títulos
+        document.addEventListener('DOMContentLoaded', function() {
+            const titles = document.querySelectorAll('.arcade-title, .info-section h2');
+            
+            titles.forEach(title => {
+                const text = title.textContent;
+                title.textContent = '';
+                
+                let i = 0;
+                const typingEffect = setInterval(() => {
+                    if (i < text.length) {
+                        title.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(typingEffect);
+                    }
+                }, 80);
+            });
+            
+            // Efeito sonoro simulado ao passar o mouse nos botões
+            const buttons = document.querySelectorAll('.stat-card, .back-button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    // Em um ambiente real, aqui seria um som de arcade
+                    console.log('Arcade button sound!');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
